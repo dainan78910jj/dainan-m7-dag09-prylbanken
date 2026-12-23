@@ -17,6 +17,7 @@ import type { PrylFormular } from "../types.ts";
 import { kategorier } from "../data/kategorier.ts";
 import Button from "./Button.tsx";
 import { useState } from "react";
+import type { ChangeEvent, SubmitEvent } from "react";
 import { tomtFormular } from "../utils/validera.ts";
 import { validera, arGiltigt } from "../utils/validera.ts";
 
@@ -34,12 +35,14 @@ export default function NyPrylFormular({ onSkapa }: NyPrylFormularProps) {
 
   const antalFel = Object.keys(synligaFel).length;
 
-  const hanteraAndring = (e) => {
+  const hanteraAndring = (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => {
     const { name, value } = e.target;
     setFormular({ ...formular, [name]: value });
     setSkapad(null);
   };
-  const hanteraSkicka = (e) => {
+  const hanteraSkicka = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!arGiltigt(fel)) {
       setForsoktSkicka(true);
